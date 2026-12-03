@@ -11,7 +11,34 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement, body = document.body;
   const main = $('main'), opening = $('#opening'), ov = $('#openingVideo'), overlay = $('#openingOverlay'), hero = $('#hero');
+  const bgMusic = $('#bgMusic'), musicToggle = $('#musicToggle');
   let openingDone = false, started = false, timers = [];
+
+  /* ---------- BACKGROUND MUSIC ---------- */
+  let musicPlaying = false;
+  function toggleMusic() {
+    if (musicPlaying) {
+      bgMusic.pause();
+      musicToggle.classList.remove('is-playing');
+      musicPlaying = false;
+    } else {
+      bgMusic.play().then(() => {
+        musicToggle.classList.add('is-playing');
+        musicPlaying = true;
+      }).catch(() => {});
+    }
+  }
+  musicToggle.addEventListener('click', toggleMusic);
+
+  // Auto-play music after opening (requires user interaction first)
+  function tryAutoplayMusic() {
+    bgMusic.play().then(() => {
+      musicToggle.classList.add('is-playing');
+      musicPlaying = true;
+    }).catch(() => {
+      // Browser blocked autoplay - user must click the toggle
+    });
+  }
 
   /* ---------- HERO: split names into letters with staggered delays ---------- */
   const names = $$('[data-split]');
@@ -59,6 +86,8 @@
       // watchdogs: stalled video, or never-ending video
       timers.push(setTimeout(() => { if (ov.currentTime < 0.2) finishOpening(); }, 6000));
       timers.push(setTimeout(finishOpening, ((ov.duration || 8) * 1000) + 3000));
+      // Try to start music after user interaction
+      tryAutoplayMusic();
     }).catch(finishOpening);
   }
 

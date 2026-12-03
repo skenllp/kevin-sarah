@@ -194,6 +194,18 @@ section{position:relative;padding:var(--sp) var(--pad)}
   .hero__grace{letter-spacing:.3em;text-indent:.3em}
 }
 
+/* ---------- music toggle ---------- */
+.music-toggle{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:50;width:54px;height:54px;padding:0;border:1px solid var(--gold-d);border-radius:50%;background:rgba(247,243,234,.92);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer;transition:background .3s,transform .3s,border-color .3s;box-shadow:0 2px 16px rgba(0,0,0,.12)}
+.music-toggle:hover{background:var(--gold);border-color:var(--gold);transform:scale(1.05)}
+.music-toggle svg{position:absolute;inset:0;width:24px;height:24px;margin:auto;transition:opacity .3s}
+.music-toggle__pause{opacity:0}
+.music-toggle.is-playing .music-toggle__play{opacity:0}
+.music-toggle.is-playing .music-toggle__pause{opacity:1}
+@media (max-width:760px){
+  .music-toggle{width:48px;height:48px;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
+  .music-toggle svg{width:20px;height:20px}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

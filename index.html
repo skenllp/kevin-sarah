@@ -29,6 +29,20 @@
 </head>
 <body class="locked">
 
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="assets/music.m4a" type="audio/mp4">
+</audio>
+<button id="musicToggle" class="music-toggle" type="button" aria-label="Toggle music" title="Music">
+  <svg class="music-toggle__play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+  </svg>
+  <svg class="music-toggle__pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="6" y="4" width="4" height="16"></rect>
+    <rect x="14" y="4" width="4" height="16"></rect>
+  </svg>
+</button>
+
 <!-- 1. OPENING -->
 <div id="opening" class="opening" role="dialog" aria-modal="true" aria-label="Betrothal and reception invitation opening">
   <video id="openingVideo" class="opening__video" src="assets/opening.mp4" poster="assets/poster-opening.jpg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
