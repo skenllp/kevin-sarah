@@ -64,6 +64,7 @@
     window.scrollTo(0, 0);
     // The hero sits beneath the opening: names begin to rise while it dissolves, so there is never a blank frame.
     requestAnimationFrame(() => hero.classList.add('go'));
+    if (window.RosePetals) RosePetals.start(); // petals begin at the hero and keep falling down the whole page
     const done = () => {
       opening.style.display = 'none';
       body.classList.remove('locked');
@@ -105,6 +106,7 @@
     if (main) main.inert = true;
     try { ov.pause(); ov.currentTime = 0; } catch (_) {}
     hero.classList.remove('go');
+    if (window.RosePetals) RosePetals.clear();
     overlay.classList.remove('is-out');
     opening.style.display = '';
     opening.classList.remove('is-out');
